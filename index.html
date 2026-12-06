@@ -1,34 +1,32 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Attend je gamberge...</title>
+    <title>Redirection</title>
 </head>
 <body>
 
 <script>
-    // Récupération du dernier élément de l'URL
-    const url = window.location.pathname;
-    const identifiant = url.split("/").filter(Boolean).pop();
+    // Récupération du paramètre link_id
+    const params = new URLSearchParams(window.location.search);
+    const identifiant = params.get("link_id");
 
-    // Correspondance entre identifiants et fichiers
+    // Correspondance identifiant → fichier
     const redirections = {
-        "1478805704616972399?link_id=0-1573696752366780608": "PoyoPlace/index.html",
-        "1478805704616972399?link_id=0-1574015071116595350": "TCG POYOYA/index.html",
-
-        // Ajoute tes redirections ici :
-        // "identifiant": "chemin/vers/fichier.html",
+        "0-1573696752366780608": "PoyoPlace/index.html",
+        "0-1574015071116595350": "TCG POYOYA/index.html",
     };
 
-    // Redirection
-    if (redirections[identifiant]) {
-        window.location.replace(redirections[identifiant]);
+    // Recherche et redirection
+    const destination = redirections[identifiant];
+
+    if (destination) {
+        window.location.replace(destination);
     } else {
         document.body.innerHTML = `
-            <h1>Oups ! Je suis perdu...</h1>
-            <p>Contactez un admin pour régler le problème !</p>
+            <h1>Redirection impossible</h1>
+            <p>Identifiant inconnu : ${identifiant || "Aucun identifiant"}</p>
         `;
     }
 </script>
