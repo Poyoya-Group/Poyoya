@@ -1,35 +1,126 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redirection</title>
+    <title>Poyoya Games</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #171820;
+            color: white;
+            font-family: Arial, sans-serif;
+
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .container {
+            text-align: center;
+            padding: 30px;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+        p {
+            color: #aaa;
+            font-size: 14px;
+        }
+        .loader {
+            width: 38px;
+            height: 38px;
+            border: 4px solid #333;
+            border-top-color: #7289da;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 25px auto;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .error {
+            color: #ff6b6b;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
 </head>
 <body>
+    <div class="container">
+        <h1>POYOYA GAMES</h1>
+        <div class="loader" id="loader"></div>
+        <p id="message">Recherche du jeu...</p>
+        <p class="error" id="error"></p>
+    </div>
+    <script>
 
-<script>
-    // Récupération du paramètre link_id
-    const params = new URLSearchParams(window.location.search);
-    const identifiant = params.get("link_id");
 
-    // Correspondance identifiant → fichier
-    const redirections = {
-        "0-1573696752366780608": "PoyoPlace/index.html",
-        "0-1574015071116595350": "TCG POYOYA/index.html",
-    };
+        const GAMES = {
+            "poyoplace": "./PoyoPlace/index.html",
+            "tcg": "./TCG%20POYOYA/index.html"
+        };
 
-    // Recherche et redirection
-    const destination = redirections[identifiant];
 
-    if (destination) {
-        window.location.replace(destination);
-    } else {
-        document.body.innerHTML = `
-            <h1>Redirection impossible</h1>
-            <p>Identifiant inconnu : ${identifiant || "Aucun identifiant"}</p>
-        `;
-    }
-</script>
+        function startRouter() {
+            const message = document.getElementById("message");
+            const error = document.getElementById("error");
+            const loader = document.getElementById("loader");
+            // Récupération des paramètres Discord
+            const params = new URLSearchParams(
+                window.location.search
+            );
+            // Récupération du Custom ID
+            const gameId = params.get("custom_id");
+            console.log("POYOYA ROUTER");
+            console.log("Custom ID :", gameId);
+            // Vérification du Custom ID
+            if (!gameId) {
+                showError(
+                    "Aucun identifiant de jeu n'a été transmis par Discord."
+                );
+                return;
+            }
+            // Recherche du jeu
+            const destination = GAMES[gameId];
+            // Vérification de l'existence du jeu
+            if (!destination) {
+                showError(
+                    "Jeu introuvable : " + gameId
+                );
+                return;
+            }
+            // Préparation de la redirection
+            message.textContent = "Lancement du jeu...";
+            // Conservation de TOUS les paramètres Discord
+            const queryString = window.location.search;
+            const hash = window.location.hash;
+            // Redirection vers le jeu
+            const finalURL =
+                destination + queryString + hash;
+            console.log("Redirection :", finalURL);
+            window.location.replace(finalURL);
+        }
 
+
+        function showError(text) {
+            document.getElementById("loader").style.display = "none";
+            document.getElementById("message").textContent =
+                "Impossible de lancer le jeu.";
+            const error = document.getElementById("error");
+            error.textContent = text;
+            error.style.display = "block";
+        }
+
+        startRouter();
+    </script>
 </body>
 </html>
