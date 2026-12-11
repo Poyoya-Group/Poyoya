@@ -311,7 +311,9 @@ canvas {
       </div>
     </div>
 
-    <button class="primary" id="start">COMMENCER LA PARTIE</button>
+    <button class="primary" id="start" onclick="window.startGame()">
+  COMMENCER LA PARTIE
+</button>
 
     <div class="rules">
       <b>Comment jouer ?</b><br>
@@ -466,6 +468,42 @@ function startGame() {
     resizeBoard();
     render();
   });
+  window.startGame = function() {
+  try {
+    clearTimeout(aiTimeout);
+
+    options = {
+      difficulty: $("difficulty").value,
+      unlimited: $("unlimited").checked,
+      showMoves: $("showMoves").checked
+    };
+
+    game = createGame();
+    history = [];
+    hover = null;
+    orientation = "H";
+    thinking = false;
+    playing = true;
+    lastPointer = null;
+
+    $("menu").classList.add("hidden");
+    $("game").style.display = "block";
+    $("end").classList.add("hidden");
+
+    log("Nouvelle partie.");
+    setMessage("À toi de jouer.");
+
+    requestAnimationFrame(() => {
+      resizeBoard();
+      render();
+    });
+
+  } catch (error) {
+    playing = false;
+    console.error(error);
+    alert("Erreur au démarrage : " + error.message);
+  }
+};
 }
 
 function showMenu() {
