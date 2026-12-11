@@ -3,189 +3,161 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111713">
 <title>BLOCADE</title>
-
 <style>
 :root {
   --bg:#111713;
-  --panel:#1b241e;
-  --panel2:#263229;
-  --border:#344238;
-  --green:#77d99a;
+  --panel:#1c261f;
+  --panel2:#29362d;
+  --border:#39483e;
+  --green:#7cdb9b;
   --red:#e77b76;
-  --text:#f1f5f0;
+  --text:#f2f5f1;
   --muted:#a0afa3;
 }
 * {box-sizing:border-box}
 body {
   margin:0;
-  min-height:100vh;
   background:var(--bg);
   color:var(--text);
-  font-family:Inter,system-ui,Arial,sans-serif;
+  font-family:Arial,system-ui,sans-serif;
+  min-height:100vh;
 }
-button,select,input {font:inherit}
+button,select {font:inherit}
 button {cursor:pointer}
-.hidden {display:none!important}
-
 header {
-  height:65px;
-  padding:0 24px;
+  height:62px;
+  padding:0 22px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   border-bottom:1px solid var(--border);
 }
 .logo {
-  font-size:23px;
+  color:var(--green);
   font-weight:950;
   letter-spacing:4px;
-  color:var(--green);
+  font-size:23px;
 }
-.header-right {
-  color:var(--muted);
-  font-size:12px;
-}
+.muted {color:var(--muted);font-size:12px}
+.hidden {display:none!important}
 
-.screen {
-  min-height:calc(100vh - 65px);
+/* MENU */
+
+#menu {
+  min-height:calc(100vh - 62px);
   display:flex;
   justify-content:center;
   align-items:center;
-  padding:25px 15px;
+  padding:20px;
 }
-.menu {
-  width:min(440px,100%);
+.menu-card {
+  width:min(430px,100%);
   background:var(--panel);
   border:1px solid var(--border);
-  border-radius:18px;
+  border-radius:17px;
   padding:28px;
   box-shadow:0 20px 70px #0005;
 }
-.menu h1 {
-  margin:0 0 7px;
-  font-size:30px;
-}
-.subtitle {
-  color:var(--muted);
-  font-size:14px;
-  margin-bottom:27px;
-}
-.field {
-  margin:19px 0;
-}
+.menu-card h1 {margin:0 0 8px;font-size:30px}
+.menu-card .muted {margin-bottom:25px}
+.field {margin:20px 0}
 .field label {
   display:block;
+  font-weight:bold;
   font-size:13px;
-  font-weight:750;
   margin-bottom:9px;
 }
 select {
   width:100%;
-  background:var(--panel2);
-  color:var(--text);
   padding:13px;
-  border:1px solid var(--border);
   border-radius:9px;
-  outline:none;
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:white;
 }
 .toggle {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:15px;
-  padding:14px;
-  border:1px solid var(--border);
-  background:var(--panel2);
-  border-radius:10px;
 }
-.toggle strong {
-  display:block;
-  font-size:13px;
-}
+.toggle strong {font-size:13px}
 .toggle small {
   display:block;
   color:var(--muted);
-  margin-top:4px;
   font-size:11px;
+  margin-top:5px;
 }
 .toggle input {
-  width:20px;
-  height:20px;
+  width:20px;height:20px;
   accent-color:var(--green);
 }
 .primary {
-  width:100%;
-  padding:14px;
-  border:0;
-  border-radius:10px;
   background:#397c50;
+  border:0;
   color:white;
   font-weight:850;
-  transition:.15s;
-}
-.primary:hover {background:#489664}
-.secondary {
-  background:var(--panel2);
-  border:1px solid var(--border);
-  color:var(--text);
+  padding:14px;
   border-radius:9px;
-  padding:11px 15px;
+  width:100%;
 }
-.menu .primary {margin-top:17px}
+.primary:hover {background:#4b9663}
+.menu-card .primary {margin-top:16px}
 .rules {
   margin-top:20px;
-  padding-top:17px;
+  padding-top:16px;
   border-top:1px solid var(--border);
-  color:var(--muted);
   font-size:12px;
   line-height:1.7;
+  color:var(--muted);
 }
 
-#gameScreen {
+/* JEU */
+
+#game {
   display:none;
   padding:22px 15px 35px;
 }
-.game-layout {
+.layout {
   width:min(1050px,100%);
   margin:auto;
   display:grid;
-  grid-template-columns:minmax(0,1fr) 255px;
-  gap:23px;
+  grid-template-columns:minmax(0,1fr) 250px;
+  gap:22px;
   align-items:start;
 }
 .board-area {min-width:0}
 .game-heading {
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  gap:12px;
-  margin-bottom:16px;
+  justify-content:space-between;
+  margin-bottom:15px;
 }
-.game-heading h2 {
-  margin:0;
-  font-size:19px;
-}
+.game-heading h2 {font-size:19px;margin:0}
 .turn {
   color:var(--green);
-  font-weight:800;
+  font-weight:bold;
   font-size:12px;
 }
 .board-wrap {
   width:100%;
   max-width:650px;
   margin:auto;
-  position:relative;
 }
 canvas {
   display:block;
   width:100%;
   aspect-ratio:1;
-  touch-action:none;
+  touch-action:manipulation;
   user-select:none;
-  -webkit-user-select:none;
+  cursor:crosshair;
 }
 .sidebar {
   display:flex;
@@ -195,21 +167,21 @@ canvas {
 .panel {
   background:var(--panel);
   border:1px solid var(--border);
-  border-radius:12px;
+  border-radius:11px;
   padding:15px;
 }
 .panel-title {
   color:var(--muted);
   font-size:10px;
-  letter-spacing:1.4px;
-  font-weight:850;
+  font-weight:900;
+  letter-spacing:1.5px;
   margin-bottom:14px;
 }
 .player {
   display:flex;
   align-items:center;
   justify-content:space-between;
-  margin-bottom:14px;
+  margin-bottom:15px;
 }
 .player:last-child {margin:0}
 .player-name {
@@ -217,82 +189,77 @@ canvas {
   align-items:center;
   gap:9px;
   font-size:13px;
-  font-weight:750;
+  font-weight:bold;
 }
-.dot {
-  width:13px;
-  height:13px;
-  border-radius:50%;
-}
+.dot {width:13px;height:13px;border-radius:50%}
 .green {background:var(--green)}
 .red {background:var(--red)}
-.count {
-  color:var(--muted);
-  font-size:12px;
-}
+.count {font-size:12px;color:var(--muted)}
 .message {
   color:var(--muted);
   font-size:13px;
   line-height:1.6;
-  min-height:40px;
+  min-height:38px;
 }
 .help {
   font-size:11px;
   color:var(--muted);
   line-height:1.7;
 }
-.actions {
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-.actions button {width:100%}
 .history {
-  font-size:11px;
   color:var(--muted);
+  font-size:11px;
   line-height:1.9;
   max-height:130px;
   overflow:auto;
 }
-.end-overlay {
+.secondary {
+  width:100%;
+  padding:11px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:white;
+  border-radius:8px;
+  margin-top:7px;
+}
+.secondary:hover {background:#394b3e}
+
+/* FIN */
+
+.overlay {
   position:fixed;
   inset:0;
-  background:#0009;
-  z-index:10;
+  z-index:5;
+  background:#000b;
   display:flex;
   align-items:center;
   justify-content:center;
   padding:20px;
 }
-.end-card {
+.dialog {
   background:var(--panel);
   border:1px solid var(--border);
-  border-radius:17px;
-  width:min(360px,100%);
-  padding:25px;
+  padding:26px;
+  border-radius:16px;
+  width:min(350px,100%);
   text-align:center;
 }
-.end-card h2 {font-size:27px}
-.end-card p {color:var(--muted);font-size:14px}
-.end-card button {margin-top:10px}
+.dialog h2 {font-size:28px}
+.dialog p {color:var(--muted);font-size:13px;line-height:1.6}
+.dialog button {margin-top:8px}
 
 @media(max-width:720px) {
-  header {height:55px;padding:0 15px}
+  header {height:55px;padding:0 14px}
   .logo {font-size:19px}
-  #gameScreen {padding:15px 10px 25px}
-  .game-layout {
+  #menu {min-height:calc(100vh - 55px)}
+  #game {padding:12px 10px 25px}
+  .layout {
     grid-template-columns:1fr;
-    gap:13px;
+    gap:12px;
     max-width:520px;
   }
-  .sidebar {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-  }
-  .sidebar .panel:last-child {
-    grid-column:1/-1;
-  }
-  .game-heading h2 {font-size:16px}
+  .sidebar {display:grid;grid-template-columns:1fr 1fr}
+  .sidebar .panel:last-child {grid-column:1/-1}
 }
 @media(max-width:380px) {
   .sidebar {grid-template-columns:1fr}
@@ -300,23 +267,22 @@ canvas {
 }
 </style>
 </head>
-
 <body>
 
 <header>
   <div class="logo">BLOCADE</div>
-  <div class="header-right">STRATEGY GAME · VS AI</div>
+  <div class="muted">STRATEGY GAME · VS AI</div>
 </header>
 
-<!-- MENU DE PARAMETRES -->
+<!-- ECRAN DE CONFIGURATION -->
 
-<section class="screen" id="menuScreen">
-  <div class="menu">
+<section id="menu">
+  <div class="menu-card">
     <h1>Nouvelle partie</h1>
-    <div class="subtitle">Configure ta partie avant de commencer.</div>
+    <p class="muted">Configure ton adversaire et tes règles.</p>
 
     <div class="field">
-      <label for="difficulty">Difficulté du bot</label>
+      <label for="difficulty">Difficulté de l'intelligence artificielle</label>
       <select id="difficulty">
         <option value="easy">Facile</option>
         <option value="normal" selected>Normal</option>
@@ -329,7 +295,7 @@ canvas {
       <div class="toggle">
         <div>
           <strong>Barrières illimitées</strong>
-          <small>Joue sans limite de barrières.</small>
+          <small>Aucune limite de barrières pour les deux joueurs.</small>
         </div>
         <input type="checkbox" id="unlimited">
       </div>
@@ -338,69 +304,64 @@ canvas {
     <div class="field">
       <div class="toggle">
         <div>
-          <strong>Afficher les déplacements possibles</strong>
-          <small>Met en évidence les cases accessibles.</small>
+          <strong>Cases accessibles</strong>
+          <small>Afficher les déplacements possibles.</small>
         </div>
         <input type="checkbox" id="showMoves" checked>
       </div>
     </div>
 
-    <button class="primary" id="startBtn">COMMENCER LA PARTIE</button>
+    <button class="primary" id="start">COMMENCER LA PARTIE</button>
 
     <div class="rules">
-      <strong>Règles :</strong><br>
-      Avance ton pion vers le bord opposé. Tu peux également poser
-      des barrières pour ralentir le bot. Chaque barrière bloque
-      deux passages. Il doit toujours rester un chemin pour les deux joueurs.
+      <b>Comment jouer ?</b><br>
+      Avance ton pion jusqu'au bord opposé ou place des barrières
+      pour ralentir ton adversaire. Une barrière bloque deux passages.
+      Il faut toujours laisser au moins un chemin vers l'arrivée
+      pour chaque joueur.
+      <br><br>
+      Clique sur une case pour avancer. Survole une intersection
+      pour prévisualiser une barrière. Appuie sur R ou fais un clic
+      droit pour changer son orientation.
     </div>
   </div>
 </section>
 
-<!-- JEU -->
+<!-- ECRAN DE JEU -->
 
-<section id="gameScreen">
-  <div class="game-layout">
-
+<section id="game">
+  <div class="layout">
     <div class="board-area">
       <div class="game-heading">
         <h2>Partie classique</h2>
-        <div class="turn" id="turnLabel">À TON TOUR</div>
+        <div class="turn" id="turn">À TON TOUR</div>
       </div>
-
       <div class="board-wrap">
         <canvas id="board"></canvas>
       </div>
     </div>
 
     <aside class="sidebar">
-
       <div class="panel">
         <div class="panel-title">JOUEURS</div>
-
         <div class="player">
-          <div class="player-name">
-            <span class="dot green"></span> Toi
-          </div>
-          <span class="count" id="humanWalls">10 murs</span>
+          <div class="player-name"><span class="dot green"></span> Toi</div>
+          <span class="count" id="humanCount">10 murs</span>
         </div>
-
         <div class="player">
-          <div class="player-name">
-            <span class="dot red"></span> Bot
-          </div>
-          <span class="count" id="botWalls">10 murs</span>
+          <div class="player-name"><span class="dot red"></span> Bot</div>
+          <span class="count" id="botCount">10 murs</span>
         </div>
       </div>
 
       <div class="panel">
-        <div class="panel-title">PARTIE</div>
-        <div class="message" id="message">
-          À toi de jouer.
-        </div>
+        <div class="panel-title">ÉTAT DE LA PARTIE</div>
+        <div class="message" id="message">À toi de jouer.</div>
         <div class="help">
-          Survole une intersection du plateau pour prévisualiser une barrière.
-          Clique pour la poser. L'orientation est déterminée par ton mouvement de souris.
-          Clique sur ton pion ou une case accessible pour avancer.
+          Survole une intersection pour voir une barrière grise.
+          Clique pour la poser. Utilise R ou le clic droit pour
+          changer l'orientation. Clique au centre d'une case
+          accessible pour avancer.
         </div>
       </div>
 
@@ -409,21 +370,20 @@ canvas {
         <div class="history" id="history">Partie commencée.</div>
       </div>
 
-      <div class="panel actions">
-        <button class="secondary" id="restartBtn">Recommencer</button>
-        <button class="secondary" id="settingsBtn">Paramètres</button>
+      <div class="panel">
+        <button class="secondary" id="restart">Recommencer</button>
+        <button class="secondary" id="settings">Paramètres</button>
       </div>
-
     </aside>
   </div>
 </section>
 
-<div class="end-overlay hidden" id="endOverlay">
-  <div class="end-card">
+<div class="overlay hidden" id="end">
+  <div class="dialog">
     <h2 id="endTitle">Victoire !</h2>
-    <p id="endMessage"></p>
-    <button class="primary" id="againBtn">REJOUER</button>
-    <button class="secondary" id="menuBtn">Retour aux paramètres</button>
+    <p id="endText"></p>
+    <button class="primary" id="again">REJOUER</button>
+    <button class="secondary" id="back">PARAMÈTRES</button>
   </div>
 </div>
 
@@ -431,58 +391,102 @@ canvas {
 "use strict";
 
 // ======================================================
-// CONFIGURATION
+// 1. INITIALISATION
 // ======================================================
 
-const N = 9;
-const MAX_WALLS = 10;
-const canvas = document.getElementById("board");
+const $ = id => document.getElementById(id);
+const canvas = $("board");
 const ctx = canvas.getContext("2d");
 
-let state = null;
-let settings = {};
-let currentMode = "menu";
-let busy = false;
+const SIZE = 9;
+const MAX_WALLS = 10;
+
+let game = null;
+let options = null;
+let playing = false;
+let thinking = false;
 let hover = null;
-let lastPointer = null;
+let orientation = "H";
 let cell = 0;
-let boardPx = 0;
+let boardSize = 0;
 let dpr = 1;
 let history = [];
-let aiTimer = null;
+let aiTimeout = null;
+let lastPointer = null;
 
-const $ = id => document.getElementById(id);
-
-function newState() {
+function createGame() {
   return {
     pawns: [
       {x:4,y:8},
       {x:4,y:0}
     ],
-    // H: bloque les déplacements verticaux
-    // V: bloque les déplacements horizontaux
     walls: [],
-    remaining: [MAX_WALLS,MAX_WALLS],
+    remaining: [10,10],
     turn: 0,
-    finished: false
+    over: false
   };
 }
 
-function cloneState(s) {
+function clone(s) {
   return {
     pawns:s.pawns.map(p=>({...p})),
     walls:s.walls.map(w=>({...w})),
     remaining:[...s.remaining],
     turn:s.turn,
-    finished:s.finished
+    over:s.over
   };
 }
 
-function addHistory(message) {
-  history.unshift(message);
-  history = history.slice(0,25);
+function startGame() {
+  clearTimeout(aiTimeout);
+
+  options = {
+    difficulty:$("difficulty").value,
+    unlimited:$("unlimited").checked,
+    showMoves:$("showMoves").checked
+  };
+
+  game = createGame();
+  history = [];
+  hover = null;
+  orientation = "H";
+  thinking = false;
+  playing = true;
+  lastPointer = null;
+
+  $("menu").style.display = "none";
+  $("game").style.display = "block";
+  $("end").classList.add("hidden");
+
+  log("Nouvelle partie.");
+  setMessage("À toi de jouer.");
+
+  // Le canvas doit être visible avant de mesurer ses dimensions.
+  requestAnimationFrame(() => {
+    resizeBoard();
+    render();
+  });
+}
+
+function showMenu() {
+  clearTimeout(aiTimeout);
+  thinking = false;
+  playing = false;
+  hover = null;
+  $("game").style.display = "none";
+  $("menu").style.display = "flex";
+  $("end").classList.add("hidden");
+}
+
+// ======================================================
+// 2. OUTILS
+// ======================================================
+
+function log(text) {
+  history.unshift(text);
+  history = history.slice(0,20);
   $("history").innerHTML = history
-    .map(t=>"<div>• "+escapeHTML(t)+"</div>").join("");
+    .map(x=>"<div>• "+escapeHTML(x)+"</div>").join("");
 }
 
 function escapeHTML(s) {
@@ -492,53 +496,33 @@ function escapeHTML(s) {
   }[c]));
 }
 
-function message(text) {
+function setMessage(text) {
   $("message").textContent = text;
 }
 
-function startGame() {
-  clearTimeout(aiTimer);
+function updateUI() {
+  if (!game) return;
 
-  settings = {
-    difficulty:$("difficulty").value,
-    unlimited:$("unlimited").checked,
-    showMoves:$("showMoves").checked
-  };
+  const count = n => options.unlimited
+    ? "∞ murs"
+    : n+" murs";
 
-  state = newState();
-  history = [];
-  hover = null;
-  busy = false;
-  currentMode = "game";
+  $("humanCount").textContent=count(game.remaining[0]);
+  $("botCount").textContent=count(game.remaining[1]);
 
-  addHistory("Nouvelle partie.");
-  $("menuScreen").classList.add("hidden");
-  $("gameScreen").style.display = "block";
-  $("endOverlay").classList.add("hidden");
-
-  message("À toi de jouer !");
-  resizeBoard();
-  updateUI();
-}
-
-function showMenu() {
-  clearTimeout(aiTimer);
-  busy = false;
-  currentMode = "menu";
-  $("gameScreen").style.display = "none";
-  $("menuScreen").classList.remove("hidden");
-  $("endOverlay").classList.add("hidden");
+  $("turn").textContent=game.over
+    ? "PARTIE TERMINÉE"
+    : thinking ? "LE BOT RÉFLÉCHIT..."
+    : game.turn===0 ? "À TON TOUR"
+    : "TOUR DU BOT";
 }
 
 // ======================================================
-// REGLES ET COLLISIONS
+// 3. COLLISIONS : SYSTEME UNIQUE POUR TOUS
 // ======================================================
 
-function hasWallAt(s,type,r,c) {
-  return s.walls.some(w=>
-    w.type===type && w.r===r && w.c===c
-  );
-}
+// H bloque les passages verticaux.
+// V bloque les passages horizontaux.
 
 function blocked(s,x,y,nx,ny) {
   if (nx===x+1) {
@@ -577,26 +561,23 @@ function blocked(s,x,y,nx,ny) {
 }
 
 function inside(x,y) {
-  return x>=0 && x<N && y>=0 && y<N;
+  return x>=0 && x<9 && y>=0 && y<9;
 }
 
 function canStep(s,x,y,nx,ny) {
-  if (!inside(nx,ny)) return false;
-
-  if (Math.abs(nx-x)+Math.abs(ny-y)!==1)
-    return false;
-
-  return !blocked(s,x,y,nx,ny);
+  return inside(nx,ny) &&
+    Math.abs(nx-x)+Math.abs(ny-y)===1 &&
+    !blocked(s,x,y,nx,ny);
 }
 
 // ======================================================
-// DEPLACEMENTS ET SAUTS
+// 4. DEPLACEMENTS ET SAUTS
 // ======================================================
 
 function legalMoves(s,index) {
   const p=s.pawns[index];
   const enemy=s.pawns[1-index];
-  const result=[];
+  const moves=[];
   const dirs=[[0,-1],[0,1],[-1,0],[1,0]];
 
   for (const [dx,dy] of dirs) {
@@ -607,21 +588,20 @@ function legalMoves(s,index) {
 
     // Case libre
     if (nx!==enemy.x || ny!==enemy.y) {
-      result.push({x:nx,y:ny});
+      moves.push({x:nx,y:ny});
       continue;
     }
 
-    // Saut par-dessus l'adversaire
+    // Saut droit
     const jx=nx+dx;
     const jy=ny+dy;
 
-    if (inside(jx,jy) &&
-        canStep(s,nx,ny,jx,jy)) {
-      result.push({x:jx,y:jy});
+    if (inside(jx,jy) && canStep(s,nx,ny,jx,jy)) {
+      moves.push({x:jx,y:jy});
       continue;
     }
 
-    // Sauts diagonaux si le saut droit est impossible
+    // Sauts diagonaux
     const sides=dx===0
       ? [[-1,0],[1,0]]
       : [[0,-1],[0,1]];
@@ -630,54 +610,46 @@ function legalMoves(s,index) {
       const tx=nx+sx;
       const ty=ny+sy;
 
-      if (inside(tx,ty) &&
-          canStep(s,nx,ny,tx,ty)) {
-        result.push({x:tx,y:ty});
+      if (inside(tx,ty) && canStep(s,nx,ny,tx,ty)) {
+        moves.push({x:tx,y:ty});
       }
     }
   }
 
-  return result;
+  return moves;
 }
 
 // ======================================================
-// PLUS COURT CHEMIN : BFS
+// 5. PLUS COURT CHEMIN
 // ======================================================
 
 function shortestPath(s,index) {
-  const start=s.pawns[index];
+  const p=s.pawns[index];
   const goal=index===0 ? 0 : 8;
 
-  const queue=[{
-    x:start.x,
-    y:start.y,
-    distance:0
-  }];
-
+  const queue=[{x:p.x,y:p.y,d:0}];
   const visited=new Uint8Array(81);
-  visited[start.y*9+start.x]=1;
+  visited[p.y*9+p.x]=1;
 
   const dirs=[[0,-1],[0,1],[-1,0],[1,0]];
 
   for (let i=0;i<queue.length;i++) {
-    const p=queue[i];
+    const a=queue[i];
 
-    if (p.y===goal) return p.distance;
+    if (a.y===goal) return a.d;
 
     for (const [dx,dy] of dirs) {
-      const nx=p.x+dx;
-      const ny=p.y+dy;
-      const id=ny*9+nx;
+      const nx=a.x+dx;
+      const ny=a.y+dy;
 
-      if (!inside(nx,ny) || visited[id]) continue;
-      if (blocked(s,p.x,p.y,nx,ny)) continue;
+      if (!inside(nx,ny)) continue;
+
+      const id=ny*9+nx;
+      if (visited[id]) continue;
+      if (blocked(s,a.x,a.y,nx,ny)) continue;
 
       visited[id]=1;
-      queue.push({
-        x:nx,
-        y:ny,
-        distance:p.distance+1
-      });
+      queue.push({x:nx,y:ny,d:a.d+1});
     }
   }
 
@@ -685,43 +657,48 @@ function shortestPath(s,index) {
 }
 
 function bothHavePath(s) {
-  return shortestPath(s,0)!==Infinity &&
-         shortestPath(s,1)!==Infinity;
+  return Number.isFinite(shortestPath(s,0)) &&
+         Number.isFinite(shortestPath(s,1));
 }
 
 // ======================================================
-// VALIDATION DES BARRIERES
+// 6. BARRIERES
 // ======================================================
 
-function wallIsValid(s,type,r,c) {
-  if (!["H","V"].includes(type)) return false;
+function wallShapeValid(s,type,r,c) {
   if (r<0 || r>7 || c<0 || c>7) return false;
 
-  // Une barrière ne peut pas traverser une autre
+  // Toute intersection ne peut recevoir qu'une barrière.
   if (s.walls.some(w=>w.r===r && w.c===c))
     return false;
 
-  // Deux barrières de même orientation ne peuvent pas se chevaucher
+  // Chevauchement horizontal
   if (type==="H") {
-    if (hasWallAt(s,"H",r,c-1) ||
-        hasWallAt(s,"H",r,c+1))
-      return false;
-  } else {
-    if (hasWallAt(s,"V",r-1,c) ||
-        hasWallAt(s,"V",r+1,c))
-      return false;
+    if (s.walls.some(w=>
+      w.type==="H" && w.r===r &&
+      Math.abs(w.c-c)===1
+    )) return false;
   }
 
-  if (!settings.unlimited && s.remaining[s.turn]<=0)
-    return false;
+  // Chevauchement vertical
+  if (type==="V") {
+    if (s.walls.some(w=>
+      w.type==="V" && w.c===c &&
+      Math.abs(w.r-r)===1
+    )) return false;
+  }
 
   return true;
 }
 
-function canPlaceWall(s,type,r,c) {
-  if (!wallIsValid(s,type,r,c)) return false;
+function canPlaceWall(s,type,r,c,index=s.turn) {
+  if (!["H","V"].includes(type)) return false;
+  if (!wallShapeValid(s,type,r,c)) return false;
 
-  const test=cloneState(s);
+  if (!options.unlimited && s.remaining[index]<=0)
+    return false;
+
+  const test=clone(s);
   test.walls.push({type,r,c});
 
   return bothHavePath(test);
@@ -729,17 +706,12 @@ function canPlaceWall(s,type,r,c) {
 
 function placeWall(s,type,r,c,index) {
   if (s.turn!==index) return false;
-  if (!wallIsValid(s,type,r,c)) return false;
+  if (!canPlaceWall(s,type,r,c,index)) return false;
 
-  const test=cloneState(s);
-  test.walls.push({type,r,c});
-
-  // Vérification des chemins AVANT modification réelle
-  if (!bothHavePath(test)) return false;
-
+  // On vérifie sur une copie avant toute modification.
   s.walls.push({type,r,c});
 
-  if (!settings.unlimited) {
+  if (!options.unlimited) {
     s.remaining[index]--;
   }
 
@@ -747,153 +719,135 @@ function placeWall(s,type,r,c,index) {
 }
 
 // ======================================================
-// MOUVEMENT DU JOUEUR
+// 7. FIN DE PARTIE
 // ======================================================
 
-function movePawn(s,index,x,y) {
-  if (s.finished || s.turn!==index) return false;
-
-  const possible=legalMoves(s,index);
-  if (!possible.some(p=>p.x===x && p.y===y))
-    return false;
-
-  s.pawns[index]={x,y};
-  return true;
-}
-
-function winner(s) {
-  if (s.pawns[0].y===0) return 0;
-  if (s.pawns[1].y===8) return 1;
+function getWinner() {
+  if (game.pawns[0].y===0) return 0;
+  if (game.pawns[1].y===8) return 1;
   return -1;
 }
 
-function endGame(index) {
-  state.finished=true;
-  busy=false;
+function finish(index) {
+  game.over=true;
+  thinking=false;
   hover=null;
 
-  const win=index===0;
-  $("endTitle").textContent=win ? "VICTOIRE !" : "DÉFAITE";
-  $("endMessage").textContent=win
-    ? "Bravo ! Tu as réussi à atteindre l'autre côté."
+  $("endTitle").textContent=index===0
+    ? "VICTOIRE !"
+    : "DÉFAITE";
+
+  $("endText").textContent=index===0
+    ? "Tu as réussi à atteindre l'autre côté du plateau."
     : "Le bot a atteint son objectif avant toi.";
 
-  $("endOverlay").classList.remove("hidden");
-  message(win?"Tu as gagné !":"Le bot a gagné !");
+  $("end").classList.remove("hidden");
+  setMessage(index===0?"Tu as gagné !":"Le bot a gagné !");
   updateUI();
-  drawBoard();
+  render();
 }
 
+// ======================================================
+// 8. TOURS
+// ======================================================
+
 function nextTurn() {
-  const win=winner(state);
+  const win=getWinner();
+
   if (win!==-1) {
-    endGame(win);
+    finish(win);
     return;
   }
 
-  state.turn=1-state.turn;
+  game.turn=1-game.turn;
   hover=null;
+  lastPointer=null;
 
-  if (state.turn===1) {
-    busy=true;
-    message("Le bot réfléchit...");
+  if (game.turn===1) {
+    thinking=true;
+    setMessage("Le bot réfléchit...");
     updateUI();
-    drawBoard();
+    render();
 
-    aiTimer=setTimeout(botTurn,350);
+    aiTimeout=setTimeout(botTurn,250);
   } else {
-    busy=false;
-    message("À toi de jouer !");
+    thinking=false;
+    setMessage("À toi de jouer !");
     updateUI();
-    drawBoard();
+    render();
   }
 }
 
-// ======================================================
-// INTELLIGENCE ARTIFICIELLE
-// ======================================================
+function movePawn(index,x,y) {
+  if (!playing || thinking || game.over || game.turn!==index)
+    return false;
 
-function evaluate(s) {
-  const me=shortestPath(s,1);
-  const enemy=shortestPath(s,0);
+  const moves=legalMoves(game,index);
 
-  if (!Number.isFinite(me)) return -10000;
-  if (!Number.isFinite(enemy)) return 10000;
+  if (!moves.some(m=>m.x===x && m.y===y))
+    return false;
 
-  return enemy-me;
+  game.pawns[index]={x,y};
+  return true;
 }
 
-function candidateWalls(s) {
-  const list=[];
+// ======================================================
+// 9. INTELLIGENCE ARTIFICIELLE
+// ======================================================
+
+function findBotMove() {
+  const moves=legalMoves(game,1);
+  let bestMove=null;
+  let bestScore=-Infinity;
+
+  for (const m of moves) {
+    const test=clone(game);
+    test.pawns[1]={...m};
+
+    const my=shortestPath(test,1);
+    const enemy=shortestPath(test,0);
+
+    const score=enemy-my;
+
+    if (score>bestScore) {
+      bestScore=score;
+      bestMove=m;
+    }
+  }
+
+  return bestMove;
+}
+
+function findBotWall() {
+  if (!options.unlimited && game.remaining[1]<=0)
+    return null;
+
+  const myBase=shortestPath(game,1);
+  const enemyBase=shortestPath(game,0);
+
+  let best=null;
+  let bestScore=0;
 
   for (let r=0;r<8;r++) {
     for (let c=0;c<8;c++) {
       for (const type of ["H","V"]) {
-        if (!wallIsValid(s,type,r,c)) continue;
+        if (!wallShapeValid(game,type,r,c)) continue;
 
-        const test=cloneState(s);
+        const test=clone(game);
         test.walls.push({type,r,c});
 
         if (!bothHavePath(test)) continue;
 
-        list.push({type,r,c,test});
+        const my=shortestPath(test,1);
+        const enemy=shortestPath(test,0);
+
+        const score=(enemy-enemyBase)-(my-myBase);
+
+        if (score>bestScore) {
+          bestScore=score;
+          best={type,r,c,score};
+        }
       }
-    }
-  }
-
-  return list;
-}
-
-function chooseBotMove() {
-  const s=state;
-  const moves=legalMoves(s,1);
-  let bestMove=null;
-  let bestMoveScore=-Infinity;
-
-  // Évaluation des déplacements
-  for (const move of moves) {
-    const test=cloneState(s);
-    test.pawns[1]={...move};
-
-    const score=
-      shortestPath(test,0)*0.1-
-      shortestPath(test,1)*2+
-      (move.x===s.pawns[0].x ? 0.02:0);
-
-    if (score>bestMoveScore) {
-      bestMoveScore=score;
-      bestMove=move;
-    }
-  }
-
-  if (!bestMove) return null;
-
-  // Évaluation des barrières
-  if (!settings.unlimited && s.remaining[1]<=0)
-    return {move:bestMove};
-
-  const baseMe=shortestPath(s,1);
-  const baseEnemy=shortestPath(s,0);
-
-  let bestWall=null;
-  let bestWallScore=0;
-
-  const candidates=candidateWalls(s);
-
-  for (const w of candidates) {
-    const test=w.test;
-
-    const myDistance=shortestPath(test,1);
-    const enemyDistance=shortestPath(test,0);
-
-    const gain=
-      (enemyDistance-baseEnemy)-
-      (myDistance-baseMe);
-
-    // Une barrière qui ralentit le bot est pénalisée.
-    if (gain>bestWallScore) {
-      bestWallScore=gain;
-      bestWall={type:w.type,r:w.r,c:w.c};
     }
   }
 
@@ -904,197 +858,93 @@ function chooseBotMove() {
     expert:0.5
   };
 
-  // Le bot ne gaspille pas ses barrières sans intérêt.
-  if (bestWall &&
-      bestWallScore>=thresholds[settings.difficulty]) {
-    return {wall:bestWall};
-  }
-
-  return {move:bestMove};
+  return best && best.score>=thresholds[options.difficulty]
+    ? best
+    : null;
 }
 
 function botTurn() {
-  if (currentMode!=="game" || state.finished) return;
+  if (!playing || game.over || game.turn!==1) return;
 
   try {
-    const choice=chooseBotMove();
+    const move=findBotMove();
+    const wall=findBotWall();
 
-    if (!choice) {
-      const moves=legalMoves(state,1);
+    // Le bot privilégie une barrière si elle lui apporte
+    // un avantage réel.
+    if (wall && wall.score>0) {
+      const success=placeWall(
+        game,wall.type,wall.r,wall.c,1
+      );
 
-      if (!moves.length) {
-        endGame(0);
-        return;
-      }
-
-      state.pawns[1]={...moves[0]};
-      addHistory("Le bot avance.");
-    }
-    else if (choice.wall) {
-      const w=choice.wall;
-
-      if (placeWall(state,w.type,w.r,w.c,1)) {
-        addHistory("Le bot pose une barrière.");
+      if (success) {
+        log("Le bot pose une barrière.");
       } else {
-        // Sécurité : en cas d'échec, il se déplace.
-        const moves=legalMoves(state,1);
-        if (!moves.length) {
-          endGame(0);
-          return;
-        }
-
-        state.pawns[1]={...moves[0]};
-        addHistory("Le bot avance.");
+        executeBotMove(move);
       }
-    }
-    else {
-      state.pawns[1]={...choice.move};
-      addHistory("Le bot avance.");
+    } else {
+      executeBotMove(move);
     }
 
     nextTurn();
   } catch (error) {
-    console.error("Erreur du bot :",error);
-    const moves=legalMoves(state,1);
+    console.error("Erreur IA :",error);
 
-    if (moves.length) {
-      state.pawns[1]={...moves[0]};
+    const fallback=legalMoves(game,1)[0];
+
+    if (fallback) {
+      game.pawns[1]={...fallback};
+      log("Le bot avance.");
       nextTurn();
     } else {
-      endGame(0);
+      finish(0);
     }
   }
 }
 
+function executeBotMove(move) {
+  if (!move) {
+    finish(0);
+    return;
+  }
+
+  game.pawns[1]={x:move.x,y:move.y};
+  log("Le bot avance.");
+}
+
 // ======================================================
-// CANVAS ET RESPONSIVE
+// 10. DESSIN DU PLATEAU
 // ======================================================
 
 function resizeBoard() {
-  if (currentMode!=="game") return;
+  if (!playing) return;
 
   const rect=canvas.getBoundingClientRect();
-  if (!rect.width) return;
+  if (rect.width<=0) return;
 
+  boardSize=rect.width;
+  cell=boardSize/9;
   dpr=Math.min(window.devicePixelRatio||1,2);
-  boardPx=rect.width;
-  cell=boardPx/9;
 
-  canvas.width=Math.round(boardPx*dpr);
-  canvas.height=Math.round(boardPx*dpr);
+  canvas.width=Math.round(boardSize*dpr);
+  canvas.height=Math.round(boardSize*dpr);
 
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  drawBoard();
-}
-
-function roundedRect(x,y,w,h,r,color) {
-  ctx.fillStyle=color;
-  ctx.beginPath();
-  ctx.roundRect(x,y,w,h,r);
-  ctx.fill();
-}
-
-function drawBoard() {
-  if (!state || currentMode!=="game" || !cell) return;
-
-  const size=boardPx;
-  ctx.clearRect(0,0,size,size);
-
-  // Fond
-  roundedRect(0,0,size,size,9,"#d4cbb2");
-
-  // Cases
-  for (let y=0;y<9;y++) {
-    for (let x=0;x<9;x++) {
-      ctx.fillStyle=(x+y)%2===0
-        ? "#e9e2cd" : "#d9d1ba";
-
-      ctx.fillRect(
-        x*cell+2,
-        y*cell+2,
-        cell-4,
-        cell-4
-      );
-    }
-  }
-
-  // Cases accessibles
-  if (settings.showMoves &&
-      state.turn===0 &&
-      !busy &&
-      !state.finished) {
-
-    for (const p of legalMoves(state,0)) {
-      ctx.fillStyle="#60bd8055";
-      ctx.beginPath();
-      ctx.arc(
-        (p.x+.5)*cell,
-        (p.y+.5)*cell,
-        cell*.15,
-        0,Math.PI*2
-      );
-      ctx.fill();
-    }
-  }
-
-  // Aperçu de barrière
-  if (hover && state.turn===0 && !busy &&
-      !state.finished) {
-    const valid=canPlaceWall(
-      state,hover.type,hover.r,hover.c
-    );
-
-    drawWall(
-      hover.type,
-      hover.r,
-      hover.c,
-      valid ? "#737e78aa" : "#d45d5d99"
-    );
-  }
-
-  // Barrières posées
-  for (const w of state.walls) {
-    drawWall(w.type,w.r,w.c,"#80552f");
-  }
-
-  // Pions
-  state.pawns.forEach((p,i)=>{
-    const x=(p.x+.5)*cell;
-    const y=(p.y+.5)*cell;
-
-    ctx.shadowColor="#0006";
-    ctx.shadowBlur=7;
-    ctx.shadowOffsetY=3;
-
-    ctx.fillStyle=i===0?"#59c985":"#e36e68";
-
-    ctx.beginPath();
-    ctx.arc(x,y,cell*.31,0,Math.PI*2);
-    ctx.fill();
-
-    ctx.shadowColor="transparent";
-    ctx.shadowBlur=0;
-    ctx.shadowOffsetY=0;
-
-    ctx.strokeStyle="#ffffff99";
-    ctx.lineWidth=2;
-    ctx.stroke();
-  }
+  render();
 }
 
 function drawWall(type,r,c,color) {
-  const thickness=Math.max(5,cell*.11);
+  const thickness=Math.max(5,cell*.12);
 
-  let x,y,w,h;
+  const x=(c+1)*cell;
+  const y=(r+1)*cell;
+
+  let w,h;
 
   if (type==="H") {
-    x=(c+.5)*cell;
-    y=(r+1)*cell;
     w=2*cell-thickness*.4;
     h=thickness;
   } else {
-    x=(c+1)*cell;
-    y=(r+.5)*cell;
     w=thickness;
     h=2*cell-thickness*.4;
   }
@@ -1107,8 +957,9 @@ function drawWall(type,r,c,color) {
   );
   ctx.fill();
 
-  if (color==="#80552f") {
-    ctx.fillStyle="#c39460";
+  if (color==="#805a37") {
+    ctx.fillStyle="#c1945e";
+
     if (type==="H") {
       ctx.fillRect(x-w/2,y-h/2,w,Math.max(1,h*.2));
     } else {
@@ -1117,11 +968,90 @@ function drawWall(type,r,c,color) {
   }
 }
 
+function render() {
+  if (!playing || !game || !cell) return;
+
+  ctx.clearRect(0,0,boardSize,boardSize);
+
+  // Fond
+  ctx.fillStyle="#d6ceb7";
+  ctx.beginPath();
+  ctx.roundRect(0,0,boardSize,boardSize,8);
+  ctx.fill();
+
+  // Cases
+  for (let y=0;y<9;y++) {
+    for (let x=0;x<9;x++) {
+      ctx.fillStyle=(x+y)%2===0?"#eae3ce":"#d9d1ba";
+      ctx.fillRect(
+        x*cell+2,y*cell+2,
+        cell-4,cell-4
+      );
+    }
+  }
+
+  // Déplacements possibles
+  if (options.showMoves && game.turn===0 &&
+      !thinking && !game.over) {
+    for (const p of legalMoves(game,0)) {
+      ctx.fillStyle="#69bd8055";
+      ctx.beginPath();
+      ctx.arc(
+        (p.x+.5)*cell,
+        (p.y+.5)*cell,
+        cell*.15,0,Math.PI*2
+      );
+      ctx.fill();
+    }
+  }
+
+  // Barrière prévisualisée
+  if (hover && game.turn===0 && !thinking && !game.over) {
+    const valid=canPlaceWall(
+      game,hover.type,hover.r,hover.c,0
+    );
+
+    drawWall(
+      hover.type,hover.r,hover.c,
+      valid?"#808b83aa":"#d65d5daa"
+    );
+  }
+
+  // Barrières définitives
+  for (const w of game.walls) {
+    drawWall(w.type,w.r,w.c,"#805a37");
+  }
+
+  // Pions
+  game.pawns.forEach((p,index)=>{
+    const x=(p.x+.5)*cell;
+    const y=(p.y+.5)*cell;
+
+    ctx.shadowColor="#0006";
+    ctx.shadowBlur=7;
+    ctx.shadowOffsetY=3;
+
+    ctx.fillStyle=index===0?"#59c985":"#e36e68";
+
+    ctx.beginPath();
+    ctx.arc(x,y,cell*.31,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.shadowColor="transparent";
+    ctx.shadowBlur=0;
+    ctx.shadowOffsetY=0;
+
+    ctx.strokeStyle="#ffffffaa";
+    ctx.lineWidth=2;
+    ctx.stroke();
+  }
+}
+
 // ======================================================
-// DETECTION DE LA ZONE DE BARRIERE
+// 11. COORDONNEES ET SURVOL
 // ======================================================
 
-function pointerToBoard(event) {
+function boardPosition(event) {
   const rect=canvas.getBoundingClientRect();
 
   return {
@@ -1130,175 +1060,174 @@ function pointerToBoard(event) {
   };
 }
 
-function getWallHover(pos,dx,dy) {
-  // Les points d'ancrage se situent aux croisements
-  // des lignes du plateau.
-  const c=Math.round(pos.x-.5);
-  const r=Math.round(pos.y-.5);
+function getHoveredWall(pos) {
+  // Les emplacements sont aux intersections entières
+  // du quadrillage : 1 à 8.
+  const ix=Math.round(pos.x);
+  const iy=Math.round(pos.y);
 
-  if (c<0 || c>7 || r<0 || r>7)
+  if (ix<1 || ix>8 || iy<1 || iy>8)
     return null;
 
-  const centerX=c+1;
-  const centerY=r+1;
+  const distX=Math.abs(pos.x-ix);
+  const distY=Math.abs(pos.y-iy);
 
-  // Tolérance de survol autour de l'intersection
-  if (Math.abs(pos.x-centerX)>.48 ||
-      Math.abs(pos.y-centerY)>.48)
+  if (distX>.42 || distY>.42)
     return null;
 
-  let type="H";
-
-  // Le sens de déplacement du pointeur décide
-  // de l'orientation de la barrière.
-  if (Math.abs(dx)>Math.abs(dy)) {
-    type="H";
-  } else if (Math.abs(dy)>Math.abs(dx)) {
-    type="V";
-  } else if (hover) {
-    type=hover.type;
-  }
-
-  return {type,r,c};
+  return {
+    c:ix-1,
+    r:iy-1,
+    type:orientation
+  };
 }
 
-function handlePointerMove(event) {
-  if (currentMode!=="game" || busy ||
-      state.turn!==0 || state.finished) return;
+function pointerMove(event) {
+  if (!playing || thinking || game.turn!==0 || game.over)
+    return;
 
-  const pos=pointerToBoard(event);
-  const dx=lastPointer ? pos.x-lastPointer.x : 0;
-  const dy=lastPointer ? pos.y-lastPointer.y : 0;
+  const pos=boardPosition(event);
 
-  // Priorité au déplacement du pion si on est
-  // suffisamment près de son centre.
-  const p=state.pawns[0];
-  const pawnDistance=Math.hypot(
-    pos.x-(p.x+.5),
-    pos.y-(p.y+.5)
-  );
+  if (lastPointer) {
+    const dx=pos.x-lastPointer.x;
+    const dy=pos.y-lastPointer.y;
 
-  if (pawnDistance<.35) {
-    hover=null;
-  } else {
-    hover=getWallHover(pos,dx,dy);
+    if (Math.hypot(dx,dy)>.015) {
+      orientation=Math.abs(dx)>Math.abs(dy)?"H":"V";
+    }
   }
 
   lastPointer=pos;
-  drawBoard();
-}
 
-function handlePointerLeave() {
-  hover=null;
-  lastPointer=null;
-  drawBoard();
+  const pawn=game.pawns[0];
+
+  const distance=Math.hypot(
+    pos.x-(pawn.x+.5),
+    pos.y-(pawn.y+.5)
+  );
+
+  hover=distance<.32?null:getHoveredWall(pos);
+
+  render();
 }
 
 // ======================================================
-// CLIC ET TOUCHER
+// 12. CLICS
 // ======================================================
 
-function handleBoardClick(event) {
-  if (currentMode!=="game" ||
-      busy ||
-      state.turn!==0 ||
-      state.finished) return;
-
-  const pos=pointerToBoard(event);
-
-  // Le joueur clique sur une case pour avancer.
-  const cx=Math.floor(pos.x);
-  const cy=Math.floor(pos.y);
-
-  const p=state.pawns[0];
-
-  const nearPawn=Math.hypot(
-    pos.x-(p.x+.5),
-    pos.y-(p.y+.5)
-  )<.36;
-
-  if (nearPawn) {
-    // Cliquer sur son pion permet de sélectionner
-    // une barrière même si le pointeur est dessus.
+function clickBoard(event) {
+  if (!playing || thinking || game.turn!==0 || game.over)
     return;
-  }
 
-  const target=legalMoves(state,0).find(
-    m=>m.x===cx && m.y===cy
-  );
+  const pos=boardPosition(event);
 
-  // Une case accessible est prioritaire si le clic
-  // est clairement à l'intérieur de cette case.
-  const innerX=pos.x-cx;
-  const innerY=pos.y-cy;
+  // Clic au centre d'une case accessible = déplacement.
+  const x=Math.floor(pos.x);
+  const y=Math.floor(pos.y);
+
   const centerDistance=Math.hypot(
-    innerX-.5,innerY-.5
+    pos.x-(x+.5),
+    pos.y-(y+.5)
   );
 
-  if (target && centerDistance<.40) {
-    state.pawns[0]={x:cx,y:cy};
-    addHistory("Tu avances.");
+  const move=legalMoves(game,0).find(
+    p=>p.x===x && p.y===y
+  );
+
+  if (move && centerDistance<.36) {
+    game.pawns[0]={x,y};
+    log("Tu avances.");
     nextTurn();
     return;
   }
 
-  // Sinon, tentative de pose de barrière
-  const dx=lastPointer ? pos.x-lastPointer.x : 0;
-  const dy=lastPointer ? pos.y-lastPointer.y : 0;
+  // Sinon, tentative de pose de barrière.
+  const wall=getHoveredWall(pos);
 
-  const w=getWallHover(pos,dx,dy);
-
-  if (!w) {
-    message("Survole une intersection pour placer une barrière.");
+  if (!wall) {
+    setMessage("Clique sur une intersection pour placer une barrière.");
     return;
   }
 
-  if (!canPlaceWall(state,w.type,w.r,w.c)) {
-    message("Impossible de placer cette barrière.");
+  if (!canPlaceWall(game,wall.type,wall.r,wall.c,0)) {
+    setMessage("Cette barrière ne peut pas être placée ici.");
+    render();
     return;
   }
 
-  if (!placeWall(state,w.type,w.r,w.c,0)) {
-    message("Cette barrière n'est pas valide.");
+  if (!placeWall(game,wall.type,wall.r,wall.c,0)) {
+    setMessage("Placement impossible.");
     return;
   }
 
-  addHistory("Tu poses une barrière.");
+  log("Tu poses une barrière.");
   nextTurn();
 }
 
 // ======================================================
-// BOUTONS ET EVENEMENTS
+// 13. COMMANDES
 // ======================================================
 
-$("startBtn").addEventListener("click",startGame);
-$("restartBtn").addEventListener("click",startGame);
-$("settingsBtn").addEventListener("click",showMenu);
-$("againBtn").addEventListener("click",startGame);
-$("menuBtn").addEventListener("click",showMenu);
+canvas.addEventListener("pointermove",pointerMove);
 
-canvas.addEventListener("pointermove",handlePointerMove);
-canvas.addEventListener("pointerleave",handlePointerLeave);
-canvas.addEventListener("pointerdown",event=>{
-  if (event.pointerType==="touch") {
-    handlePointerMove(event);
-  }
+canvas.addEventListener("pointerleave",()=>{
+  hover=null;
+  lastPointer=null;
+  render();
 });
-canvas.addEventListener("click",handleBoardClick);
+
+canvas.addEventListener("click",clickBoard);
+
+canvas.addEventListener("contextmenu",event=>{
+  event.preventDefault();
+
+  if (!playing || thinking || game.turn!==0 || game.over)
+    return;
+
+  orientation=orientation==="H"?"V":"H";
+
+  if (lastPointer) {
+    hover=getHoveredWall(lastPointer);
+  }
+
+  render();
+});
+
+window.addEventListener("keydown",event=>{
+  if (event.key.toLowerCase()!=="r") return;
+  if (!playing || thinking || game.turn!==0 || game.over) return;
+
+  orientation=orientation==="H"?"V":"H";
+
+  if (lastPointer) {
+    hover=getHoveredWall(lastPointer);
+  }
+
+  render();
+});
+
+$("start").addEventListener("click",startGame);
+$("restart").addEventListener("click",startGame);
+$("settings").addEventListener("click",showMenu);
+$("again").addEventListener("click",startGame);
+$("back").addEventListener("click",showMenu);
 
 window.addEventListener("resize",resizeBoard);
 
 if ("ResizeObserver" in window) {
   new ResizeObserver(()=>{
-    if (currentMode==="game") resizeBoard();
+    if (playing) resizeBoard();
   }).observe(canvas);
 }
 
 // ======================================================
-// LANCEMENT
+// 14. ECRAN INITIAL
 // ======================================================
 
-currentMode="menu";
+playing=false;
+$("menu").style.display="flex";
+$("game").style.display="none";
+
 </script>
 </body>
 </html>
