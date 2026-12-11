@@ -1,0 +1,909 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOCADE — Play against AI</title>
+
+<style>
+:root {
+  --bg: #111512;
+  --panel: #1c241f;
+  --panel2: #252f29;
+  --green: #83d69a;
+  --text: #f0f3ef;
+  --muted: #9ba99e;
+  --wood: #b98550;
+  --board: #d7d0b9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header {
+  width: 100%;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #303a33;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--green);
+}
+
+.header-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+main {
+  width: min(1050px, 100%);
+  padding: 25px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 25px;
+  align-items: start;
+}
+
+.game {
+  min-width: 0;
+}
+
+.top-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+  gap: 10px;
+}
+
+h1 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.turn {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.board-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 15px 50px #0006;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid #303b33;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.player {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+
+.player:last-child { margin-bottom: 0; }
+
+.player-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 650;
+  font-size: 14px;
+}
+
+.dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+
+.green { background: #64d58a; }
+.red { background: #e87870; }
+
+.wall-count {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.section-title {
+  color: var(--muted);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+  margin-bottom: 13px;
+}
+
+button, select {
+  border: 1px solid #3b493f;
+  background: var(--panel2);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 11px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+
+button:hover { background: #34443a; }
+
+button.active {
+  background: #345b40;
+  border-color: var(--green);
+  color: white;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.actions button {
+  font-weight: 700;
+}
+
+.primary {
+  width: 100%;
+  background: #376c48;
+  border-color: #568b62;
+  font-weight: 750;
+}
+
+.primary:hover { background: #468359; }
+
+.full { width: 100%; }
+
+.status {
+  min-height: 44px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.history {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.9;
+  max-height: 125px;
+  overflow-y: auto;
+}
+
+footer {
+  padding: 15px;
+  color: #647269;
+  font-size: 11px;
+  text-align: center;
+}
+
+@media(max-width: 720px) {
+  main {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+    padding: 16px 12px;
+    gap: 15px;
+  }
+
+  .sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sidebar .panel:last-child {
+    grid-column: 1 / -1;
+  }
+
+  header { padding: 15px; }
+  .logo { font-size: 20px; }
+  h1 { font-size: 18px; }
+}
+
+@media(max-width: 380px) {
+  .sidebar { grid-template-columns: 1fr; }
+  .sidebar .panel:last-child { grid-column: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">BLOCADE</div>
+  <div class="header-label">STRATEGY GAME · VS AI</div>
+</header>
+
+<main>
+
+<section class="game">
+  <div class="top-info">
+    <h1>Partie classique</h1>
+    <div class="turn" id="turn">À TON TOUR</div>
+  </div>
+
+  <div class="board-container">
+    <canvas id="board"></canvas>
+  </div>
+</section>
+
+<aside class="sidebar">
+
+  <div class="panel">
+    <div class="section-title">Joueurs</div>
+
+    <div class="player">
+      <div class="player-name">
+        <span class="dot green"></span>
+        Toi
+      </div>
+      <span class="wall-count" id="walls0">10 murs</span>
+    </div>
+
+    <div class="player">
+      <div class="player-name">
+        <span class="dot red"></span>
+        Bot
+      </div>
+      <span class="wall-count" id="walls1">10 murs</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="section-title">Actions</div>
+
+    <div class="actions">
+      <button id="moveBtn" class="active">Déplacer</button>
+      <button id="wallHBtn">Mur horizontal</button>
+      <button id="wallVBtn">Mur vertical</button>
+      <button id="cancelBtn">Annuler</button>
+    </div>
+
+    <p class="status" id="status">
+      Déplace ton pion vert pour commencer.
+    </p>
+  </div>
+
+  <div class="panel">
+    <div class="section-title">Intelligence artificielle</div>
+
+    <select id="difficulty" class="full">
+      <option value="1">Facile</option>
+      <option value="2" selected>Normal</option>
+      <option value="3">Difficile</option>
+    </select>
+
+    <p style="font-size:12px;color:var(--muted);line-height:1.6">
+      Le bot calcule les chemins possibles et choisit ses déplacements
+      et ses murs en fonction de ta progression.
+    </p>
+
+    <button class="primary" id="restart">Nouvelle partie</button>
+  </div>
+
+  <div class="panel">
+    <div class="section-title">Historique</div>
+    <div class="history" id="history">Partie commencée.</div>
+  </div>
+
+</aside>
+</main>
+
+<footer>
+  BLOCADE FAN GAME · Unofficial browser implementation
+</footer>
+
+<script>
+const canvas = document.getElementById("board");
+const ctx = canvas.getContext("2d");
+
+const SIZE = 9;
+const MAX_WALLS = 10;
+
+let players, wallsH, wallsV;
+let currentPlayer;
+let mode = "move";
+let gameOver = false;
+let busy = false;
+let cell = 0;
+let boardSize = 0;
+let history = [];
+
+const $ = id => document.getElementById(id);
+
+function resetGame() {
+  players = [
+    {x:4, y:8, walls:10, goal:0},
+    {x:4, y:0, walls:10, goal:8}
+  ];
+
+  wallsH = [];
+  wallsV = [];
+  currentPlayer = 0;
+  mode = "move";
+  gameOver = false;
+  busy = false;
+  history = ["Nouvelle partie."];
+  setStatus("À toi de jouer !");
+  updateUI();
+  draw();
+}
+
+function setStatus(text) {
+  $("status").textContent = text;
+}
+
+function log(text) {
+  history.unshift(text);
+  history = history.slice(0, 30);
+  $("history").innerHTML = history.map(
+    x => `<div>• ${escapeHTML(x)}</div>`
+  ).join("");
+}
+
+function escapeHTML(s) {
+  return s.replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  }[c]));
+}
+
+function updateUI() {
+  $("walls0").textContent = players[0].walls + " murs";
+  $("walls1").textContent = players[1].walls + " murs";
+
+  $("turn").textContent = gameOver
+    ? "PARTIE TERMINÉE"
+    : busy ? "LE BOT RÉFLÉCHIT..." :
+    currentPlayer === 0 ? "À TON TOUR" : "TOUR DU BOT";
+
+  $("moveBtn").classList.toggle("active", mode === "move");
+  $("wallHBtn").classList.toggle("active", mode === "H");
+  $("wallVBtn").classList.toggle("active", mode === "V");
+}
+
+// Canvas responsive
+function resize() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  boardSize = rect.width;
+  cell = boardSize / 9;
+
+  draw();
+}
+
+function draw() {
+  if (!canvas.width) return;
+
+  const w = boardSize;
+  const h = boardSize;
+
+  ctx.clearRect(0, 0, w, h);
+
+  // Fond du plateau
+  ctx.fillStyle = "#d7d0b9";
+  roundRect(ctx, 0, 0, w, h, 10);
+  ctx.fill();
+
+  // Cases
+  for (let y = 0; y < 9; y++) {
+    for (let x = 0; x < 9; x++) {
+      const px = x * cell;
+      const py = y * cell;
+
+      ctx.fillStyle = (x + y) % 2 === 0
+        ? "#e5dfcb" : "#d7d0b9";
+
+      ctx.fillRect(
+        px + 2, py + 2,
+        cell - 4, cell - 4
+      );
+    }
+  }
+
+  // Cases accessibles
+  if (!gameOver && currentPlayer === 0 && !busy && mode === "move") {
+    getLegalMoves(players[0], players[1]).forEach(p => {
+      ctx.fillStyle = "#72c88b55";
+      ctx.beginPath();
+      ctx.arc(
+        (p.x + .5) * cell,
+        (p.y + .5) * cell,
+        cell * .17, 0, Math.PI * 2
+      );
+      ctx.fill();
+    });
+  }
+
+  // Murs horizontaux
+  wallsH.forEach(wall => {
+    drawWall(wall.c * cell, (wall.r + 1) * cell,
+      2 * cell, 7);
+  });
+
+  // Murs verticaux
+  wallsV.forEach(wall => {
+    drawWall((wall.c + 1) * cell, wall.r * cell,
+      7, 2 * cell);
+  });
+
+  // Pions
+  players.forEach((p, i) => {
+    const x = (p.x + .5) * cell;
+    const y = (p.y + .5) * cell;
+
+    ctx.shadowColor = "#0006";
+    ctx.shadowBlur = 7;
+    ctx.shadowOffsetY = 3;
+
+    ctx.fillStyle = i === 0 ? "#52bd79" : "#e66f67";
+    ctx.beginPath();
+    ctx.arc(x, y, cell * .32, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.shadowColor = "transparent";
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+
+    ctx.strokeStyle = "#ffffff99";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  });
+}
+
+function drawWall(x, y, width, height) {
+  ctx.fillStyle = "#855a36";
+  ctx.fillRect(x - width / 2, y - height / 2,
+    width, height);
+
+  ctx.fillStyle = "#c18a51";
+  ctx.fillRect(x - width / 2, y - height / 2,
+    width, Math.min(height, 3));
+
+  ctx.strokeStyle = "#68462d";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x - width / 2, y - height / 2,
+    width, height);
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+// Vérification des murs
+function hasWall(x, y, nx, ny) {
+  if (nx === x + 1) {
+    return wallsV.some(w => w.c === x &&
+      (w.r === y || w.r === y - 1));
+  }
+
+  if (nx === x - 1) {
+    return wallsV.some(w => w.c === nx &&
+      (w.r === y || w.r === y - 1));
+  }
+
+  if (ny === y + 1) {
+    return wallsH.some(w => w.r === y &&
+      (w.c === x || w.c === x - 1));
+  }
+
+  if (ny === y - 1) {
+    return wallsH.some(w => w.r === ny &&
+      (w.c === x || w.c === x - 1));
+  }
+
+  return false;
+}
+
+function canStep(x, y, nx, ny) {
+  if (nx < 0 || nx >= 9 || ny < 0 || ny >= 9)
+    return false;
+
+  if (Math.abs(nx-x) + Math.abs(ny-y) !== 1)
+    return false;
+
+  return !hasWall(x,y,nx,ny);
+}
+
+// BFS : calcul du chemin le plus court
+function shortestPath(player, opponent) {
+  const queue = [{
+    x: player.x, y: player.y, d: 0
+  }];
+
+  const visited = new Set([
+    player.x + "," + player.y
+  ]);
+
+  const dirs = [
+    [0,-1], [0,1], [-1,0], [1,0]
+  ];
+
+  for (let i = 0; i < queue.length; i++) {
+    const p = queue[i];
+
+    if (p.y === player.goal) return p.d;
+
+    for (const [dx,dy] of dirs) {
+      const nx = p.x + dx;
+      const ny = p.y + dy;
+      const key = nx + "," + ny;
+
+      if (
+        nx < 0 || nx >= 9 ||
+        ny < 0 || ny >= 9 ||
+        visited.has(key) ||
+        hasWall(p.x,p.y,nx,ny)
+      ) continue;
+
+      visited.add(key);
+      queue.push({x:nx,y:ny,d:p.d+1});
+    }
+  }
+
+  return Infinity;
+}
+
+function getLegalMoves(p, opponent) {
+  const result = [];
+  const dirs = [
+    [0,-1], [0,1], [-1,0], [1,0]
+  ];
+
+  for (const [dx,dy] of dirs) {
+    const nx = p.x + dx;
+    const ny = p.y + dy;
+
+    if (!canStep(p.x,p.y,nx,ny)) continue;
+
+    // Case libre
+    if (nx !== opponent.x || ny !== opponent.y) {
+      result.push({x:nx,y:ny});
+      continue;
+    }
+
+    // Saut par-dessus l'adversaire
+    const jx = nx + dx;
+    const jy = ny + dy;
+
+    if (
+      jx >= 0 && jx < 9 &&
+      jy >= 0 && jy < 9 &&
+      canStep(nx,ny,jx,jy)
+    ) {
+      result.push({x:jx,y:jy});
+    } else {
+      // Saut diagonal si le saut droit est impossible
+      const sides = dx === 0
+        ? [[-1,0],[1,0]]
+        : [[0,-1],[0,1]];
+
+      for (const [sx,sy] of sides) {
+        const tx = nx + sx;
+        const ty = ny + sy;
+
+        if (
+          tx >= 0 && tx < 9 &&
+          ty >= 0 && ty < 9 &&
+          canStep(nx,ny,tx,ty)
+        ) {
+          result.push({x:tx,y:ty});
+        }
+      }
+    }
+  }
+
+  return result;
+}
+
+// Vérifie que chaque joueur conserve un chemin
+function validWall() {
+  return shortestPath(players[0], players[1]) < Infinity &&
+         shortestPath(players[1], players[0]) < Infinity;
+}
+
+function placeWall(type, r, c, playerIndex) {
+  if (r < 0 || r > 7 || c < 0 || c > 7)
+    return false;
+
+  if (players[playerIndex].walls <= 0)
+    return false;
+
+  const own = type === "H" ? wallsH : wallsV;
+  const other = type === "H" ? wallsV : wallsH;
+
+  // Chevauchement
+  if (own.some(w => w.r === r &&
+    Math.abs(w.c-c) < 2)) return false;
+
+  // Intersection
+  if (other.some(w => w.r === r && w.c === c))
+    return false;
+
+  own.push({r,c});
+
+  if (!validWall()) {
+    own.pop();
+    return false;
+  }
+
+  players[playerIndex].walls--;
+  return true;
+}
+
+// Déplacement
+function movePlayer(x,y) {
+  const p = players[0];
+  const moves = getLegalMoves(p,players[1]);
+
+  if (!moves.some(m => m.x===x && m.y===y))
+    return false;
+
+  p.x=x;
+  p.y=y;
+
+  log("Tu avances en " + (x+1) + "," + (y+1));
+
+  checkWinner();
+  return true;
+}
+
+function checkWinner() {
+  if (players[0].y === players[0].goal) {
+    finish("Tu as gagné !");
+    return true;
+  }
+
+  if (players[1].y === players[1].goal) {
+    finish("Le bot a gagné !");
+    return true;
+  }
+
+  return false;
+}
+
+function finish(message) {
+  gameOver = true;
+  busy = false;
+  setStatus(message);
+  log(message);
+  updateUI();
+  draw();
+}
+
+// Clic sur le plateau
+canvas.addEventListener("click", event => {
+  if (gameOver || busy || currentPlayer !== 0) return;
+
+  const rect = canvas.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width * 9;
+  const y = (event.clientY - rect.top) / rect.height * 9;
+
+  if (mode === "move") {
+    const cx = Math.floor(x);
+    const cy = Math.floor(y);
+
+    if (movePlayer(cx,cy)) {
+      nextTurn();
+    } else {
+      setStatus("Déplacement impossible !");
+    }
+  } else {
+    // Les murs sont placés sur les intersections
+    const c = Math.floor(x);
+    const r = Math.floor(y);
+
+    if (placeWall(mode,r,c,0)) {
+      log("Tu places un mur.");
+      setStatus("Mur placé !");
+      mode = "move";
+      nextTurn();
+    } else {
+      setStatus("Emplacement de mur impossible !");
+    }
+  }
+
+  draw();
+});
+
+// Boutons
+$("moveBtn").onclick = () => {
+  mode = "move";
+  updateUI();
+  draw();
+};
+
+$("wallHBtn").onclick = () => {
+  mode = "H";
+  setStatus("Clique sur une intersection pour placer un mur horizontal.");
+  updateUI();
+  draw();
+};
+
+$("wallVBtn").onclick = () => {
+  mode = "V";
+  setStatus("Clique sur une intersection pour placer un mur vertical.");
+  updateUI();
+  draw();
+};
+
+$("cancelBtn").onclick = () => {
+  mode = "move";
+  updateUI();
+  draw();
+};
+
+$("restart").onclick = resetGame;
+
+// Tour suivant
+function nextTurn() {
+  if (checkWinner()) return;
+
+  currentPlayer = 1;
+  busy = true;
+  updateUI();
+  draw();
+
+  setTimeout(botTurn, 450);
+}
+
+// Intelligence artificielle
+function botTurn() {
+  if (gameOver) return;
+
+  const bot = players[1];
+  const human = players[0];
+  const difficulty = Number($("difficulty").value);
+
+  const myDistance = shortestPath(bot,human);
+  const enemyDistance = shortestPath(human,bot);
+
+  let bestMove = null;
+  let bestScore = -Infinity;
+
+  const moves = getLegalMoves(bot,human);
+
+  // Évaluation des déplacements
+  for (const move of moves) {
+    const oldX = bot.x;
+    const oldY = bot.y;
+
+    bot.x = move.x;
+    bot.y = move.y;
+
+    const distance = shortestPath(bot,human);
+    const score = -distance + Math.random() * 0.05;
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestMove = {x:move.x,y:move.y};
+    }
+
+    bot.x = oldX;
+    bot.y = oldY;
+  }
+
+  // Recherche des meilleurs murs
+  let bestWall = null;
+  let wallScore = 0;
+
+  if (bot.walls > 0) {
+    const baseMy = shortestPath(bot,human);
+    const baseEnemy = shortestPath(human,bot);
+
+    for (const type of ["H","V"]) {
+      for (let r=0;r<8;r++) {
+        for (let c=0;c<8;c++) {
+          const list = type==="H" ? wallsH : wallsV;
+          const before = bot.walls;
+
+          if (!placeWall(type,r,c,1)) continue;
+
+          const newMy = shortestPath(bot,human);
+          const newEnemy = shortestPath(human,bot);
+
+          const gain = (newEnemy-baseEnemy) -
+                       (newMy-baseMy);
+
+          // Le bot privilégie les murs utiles
+          const threshold = difficulty === 1 ? 3 :
+                            difficulty === 2 ? 2 : 1;
+
+          if (
+            gain > threshold &&
+            gain > wallScore
+          ) {
+            wallScore = gain;
+            bestWall = {type,r,c};
+          }
+
+          list.pop();
+          bot.walls = before;
+        }
+      }
+    }
+  }
+
+  // Le bot utilise ses murs uniquement quand
+  // ils lui apportent un avantage réel.
+  const shouldWall = bestWall &&
+    bot.walls > 0 &&
+    (difficulty === 3 || Math.random() < 0.75);
+
+  if (shouldWall && (!bestMove || wallScore > 0)) {
+    const w = bestWall;
+
+    if (placeWall(w.type,w.r,w.c,1)) {
+      log("Le bot place un mur.");
+    }
+  } else if (bestMove) {
+    bot.x = bestMove.x;
+    bot.y = bestMove.y;
+    log("Le bot avance.");
+  }
+
+  if (checkWinner()) return;
+
+  currentPlayer = 0;
+  busy = false;
+  mode = "move";
+
+  setStatus("À toi de jouer !");
+  updateUI();
+  draw();
+}
+
+// Initialisation
+window.addEventListener("resize", resize);
+
+resetGame();
+resize();
+</script>
+</body>
+</html>
