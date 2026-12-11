@@ -439,13 +439,13 @@ function clone(s) {
   };
 }
 
-function startGame() {
+window.startGame = function() {
   clearTimeout(aiTimeout);
 
   options = {
-    difficulty:$("difficulty").value,
-    unlimited:$("unlimited").checked,
-    showMoves:$("showMoves").checked
+    difficulty: $("difficulty").value,
+    unlimited: $("unlimited").checked,
+    showMoves: $("showMoves").checked
   };
 
   game = createGame();
@@ -463,48 +463,11 @@ function startGame() {
   log("Nouvelle partie.");
   setMessage("À toi de jouer.");
 
-  // Le canvas doit être visible avant de mesurer ses dimensions.
   requestAnimationFrame(() => {
     resizeBoard();
     render();
   });
-  window.startGame = function() {
-  try {
-    clearTimeout(aiTimeout);
-
-    options = {
-      difficulty: $("difficulty").value,
-      unlimited: $("unlimited").checked,
-      showMoves: $("showMoves").checked
-    };
-
-    game = createGame();
-    history = [];
-    hover = null;
-    orientation = "H";
-    thinking = false;
-    playing = true;
-    lastPointer = null;
-
-    $("menu").classList.add("hidden");
-    $("game").style.display = "block";
-    $("end").classList.add("hidden");
-
-    log("Nouvelle partie.");
-    setMessage("À toi de jouer.");
-
-    requestAnimationFrame(() => {
-      resizeBoard();
-      render();
-    });
-
-  } catch (error) {
-    playing = false;
-    console.error(error);
-    alert("Erreur au démarrage : " + error.message);
-  }
 };
-}
 
 function showMenu() {
   clearTimeout(aiTimeout);
