@@ -7,7 +7,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Captcha Cloudflare Turnstile (gratuit) -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <style>
     :root {
@@ -24,11 +23,7 @@
       --radius: 6px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -39,30 +34,11 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
-    header {
-      margin-bottom: 40px;
-    }
-
-    h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-
-    .field {
-      margin-bottom: 28px;
-    }
+    .container { max-width: 640px; margin: 0 auto; }
+    header { margin-bottom: 40px; }
+    h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .subtitle { color: var(--text-muted); font-size: 1rem; }
+    .field { margin-bottom: 28px; }
 
     label.field-label {
       display: block;
@@ -71,18 +47,7 @@
       margin-bottom: 10px;
     }
 
-    .required {
-      color: var(--error);
-      margin-left: 3px;
-    }
-
-    .hint {
-      display: block;
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      margin-top: -6px;
-      margin-bottom: 10px;
-    }
+    .required { color: var(--error); margin-left: 3px; }
 
     input[type="text"],
     input[type="url"],
@@ -100,27 +65,19 @@
       outline: none;
     }
 
-    input:focus,
-    select:focus {
+    input:focus, select:focus {
       border-color: var(--border-focus);
       box-shadow: 0 0 0 2px rgba(55, 53, 47, 0.12);
     }
 
-    .conditional {
-      display: none;
-      animation: fadeIn 0.2s ease;
-    }
-
-    .conditional.active {
-      display: block;
-    }
+    .conditional { display: none; animation: fadeIn 0.2s ease; }
+    .conditional.active { display: block; }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(-4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Zone drop fichier */
     .dropzone {
       border: 1.5px dashed var(--border);
       border-radius: var(--radius);
@@ -131,21 +88,13 @@
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .dropzone:hover,
-    .dropzone.dragover {
+    .dropzone:hover, .dropzone.dragover {
       border-color: var(--primary);
       background: var(--surface-hover);
     }
 
-    .dropzone-title {
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .dropzone-meta {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-    }
+    .dropzone-title { font-weight: 600; margin-bottom: 4px; }
+    .dropzone-meta { font-size: 0.875rem; color: var(--text-muted); }
 
     .file-info {
       margin-top: 10px;
@@ -171,13 +120,9 @@
       transition: background-color 0.15s ease, transform 0.1s ease;
     }
 
-    .submit-btn:hover {
-      background-color: var(--primary-hover);
-    }
-
-    .submit-btn:active {
-      transform: scale(0.98);
-    }
+    .submit-btn:hover { background-color: var(--primary-hover); }
+    .submit-btn:active { transform: scale(0.98); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .error-msg {
       color: var(--error);
@@ -217,15 +162,12 @@
     </header>
 
     <form id="videoForm" novalidate>
-
-      <!-- 2. Pseudo Discord -->
       <div class="field">
         <label class="field-label" for="discord">Pseudo Discord<span class="required">*</span></label>
         <input type="text" id="discord" name="discord" placeholder="Ex : mat_x32" required>
         <div class="error-msg" id="discordError">Veuillez entrer votre pseudo Discord.</div>
       </div>
 
-      <!-- 3. Source de la vidéo -->
       <div class="field">
         <label class="field-label" for="source">Source de la vidéo<span class="required">*</span></label>
         <select id="source" name="source" required>
@@ -237,25 +179,22 @@
         <div class="error-msg" id="sourceError">Veuillez sélectionner une source.</div>
       </div>
 
-      <!-- SI YOUTUBE -->
       <div class="field conditional" id="youtubeField">
         <label class="field-label" for="youtubeUrl">Entrer l'URL de la vidéo YouTube<span class="required">*</span></label>
         <input type="url" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=... ou https://youtu.be/...">
         <div class="error-msg" id="youtubeError">Entrez une URL YouTube valide (watch, youtu.be ou shorts).</div>
       </div>
 
-      <!-- SI INSTAGRAM -->
       <div class="field conditional" id="instagramField">
         <label class="field-label" for="instagramUrl">Entrer l'URL de la vidéo Instagram<span class="required">*</span></label>
         <input type="url" id="instagramUrl" placeholder="https://www.instagram.com/reel/... ou /p/...">
         <div class="error-msg" id="instagramError">Entrez une URL Instagram valide (reel, p, tv ou share).</div>
       </div>
 
-      <!-- SI VIDEO PERSONNALISE -->
       <div class="field conditional" id="customVideoField">
         <label class="field-label">Déposez votre fichier<span class="required">*</span></label>
         <div class="dropzone" id="dropzone">
-          <input type="file" id="videoFile" accept="video/*" hidden>
+          <input type="file" id="videoFile" accept="video/mp4,video/quicktime,video/webm,video/x-matroska" hidden>
           <div class="dropzone-title">Glissez-déposez votre vidéo ici, ou cliquez pour parcourir</div>
           <div class="dropzone-meta">Formats vidéo acceptés · Taille max : 30 Mo</div>
           <div class="file-info" id="fileInfo"></div>
@@ -263,22 +202,27 @@
         <div class="error-msg" id="fileError">Ajoutez un fichier vidéo valide de 30 Mo maximum.</div>
       </div>
 
-      <button type="submit" class="submit-btn">Envoyer →</button>
+      <button type="submit" class="submit-btn" id="submitBtn">Envoyer →</button>
+      <div class="error-msg" id="submitError"></div>
     </form>
 
     <div class="success-banner" id="successBanner">
-      <strong>Données prêtes pour l'envoi 🎬</strong>
+      <strong>Proposition envoyée 🎬</strong>
       <pre id="outputJson"></pre>
     </div>
   </main>
 
   <script>
-    const MAX_SIZE_BYTES = 30 * 1024 * 1024; // 30 Mo
+    const MAX_SIZE_BYTES = 30 * 1024 * 1024;
+    const GATEWAY_SUBMIT_URL = "https://TON-DOMAINE-GATEWAY/webhook/ednr-submit";
+    const GATEWAY_API_KEY = "A_METTRE_UNIQUEMENT_SUR_UN_PROXY_BACKEND";
+
     let turnstileToken = "";
 
     window.onTurnstileSuccess = function (token) {
       turnstileToken = token;
-      document.getElementById("captchaError").style.display = "none";
+      const err = document.getElementById("captchaError");
+      if (err) err.style.display = "none";
     };
 
     window.onTurnstileExpired = function () {
@@ -306,9 +250,7 @@
       try {
         const url = new URL(rawUrl.trim());
         const host = url.hostname.replace(/^www\.|^m\./, "").toLowerCase();
-        if (host === "youtu.be") {
-          return url.pathname.replace(/\//g, "").length >= 5;
-        }
+        if (host === "youtu.be") return url.pathname.replace(/\//g, "").length >= 5;
         if (host === "youtube.com" || host === "youtube-nocookie.com") {
           if (url.pathname === "/watch" && url.searchParams.get("v")) return true;
           if (/^\/(shorts|embed|live|v)\/[^/]+/.test(url.pathname)) return true;
@@ -330,7 +272,6 @@
       }
     }
 
-    // Dropzone
     const dropzone = document.getElementById("dropzone");
     const videoFileInput = document.getElementById("videoFile");
     const fileInfo = document.getElementById("fileInfo");
@@ -387,34 +328,24 @@
       }
     });
 
-    // Validation & envoi
     document.getElementById("videoForm").addEventListener("submit", async function (e) {
       e.preventDefault();
       let valid = true;
 
       const discord = document.getElementById("discord").value.trim();
       const discordError = document.getElementById("discordError");
-      if (!discord) {
-        discordError.style.display = "block";
-        valid = false;
-      } else {
-        discordError.style.display = "none";
-      }
+      discordError.style.display = discord ? "none" : "block";
+      if (!discord) valid = false;
 
       const source = sourceSelect.value;
       const sourceError = document.getElementById("sourceError");
-      if (!source) {
-        sourceError.style.display = "block";
-        valid = false;
-      } else {
-        sourceError.style.display = "none";
-      }
+      sourceError.style.display = source ? "none" : "block";
+      if (!source) valid = false;
 
-      let payloadPreview = {
-        discord,
-        source,
-        turnstile_token_present: Boolean(turnstileToken)
-      };
+      const formData = new FormData();
+      formData.append("discord", discord);
+      formData.append("source", source);
+      if (turnstileToken) formData.append("turnstile_token", turnstileToken);
 
       if (source === "YOUTUBE") {
         const ytUrl = document.getElementById("youtubeUrl").value.trim();
@@ -424,7 +355,7 @@
           valid = false;
         } else {
           ytErr.style.display = "none";
-          payloadPreview.url = ytUrl;
+          formData.append("url", ytUrl);
         }
       } else if (source === "INSTAGRAM") {
         const igUrl = document.getElementById("instagramUrl").value.trim();
@@ -434,7 +365,7 @@
           valid = false;
         } else {
           igErr.style.display = "none";
-          payloadPreview.url = igUrl;
+          formData.append("url", igUrl);
         }
       } else if (source === "VIDEO PERSONNALISE") {
         const file = videoFileInput.files[0];
@@ -443,27 +374,46 @@
           valid = false;
         } else {
           fileError.style.display = "none";
-          payloadPreview.file = { name: file.name, size_mb: Number((file.size / 1024 / 1024).toFixed(2)) };
+          formData.append("video", file);
         }
       }
 
       if (!valid) return;
 
-      // Exemple d'envoi vers ton relais / backend (FormData pour supporter le fichier)
-      const formData = new FormData();
-      formData.append("discord", discord);
-      formData.append("source", source);
-      if (payloadPreview.url) formData.append("url", payloadPreview.url);
-      if (source === "VIDEO PERSONNALISE" && videoFileInput.files[0]) {
-        formData.append("video", videoFileInput.files[0]);
+      const submitBtn = document.getElementById("submitBtn");
+      const submitError = document.getElementById("submitError");
+      submitError.style.display = "none";
+      submitBtn.disabled = true;
+
+      try {
+        const headers = {};
+        if (GATEWAY_API_KEY && GATEWAY_API_KEY !== "A_METTRE_UNIQUEMENT_SUR_UN_PROXY_BACKEND") {
+          headers["X-API-Key"] = GATEWAY_API_KEY;
+        }
+
+        const res = await fetch(GATEWAY_SUBMIT_URL, {
+          method: "POST",
+          headers,
+          body: formData
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+
+        document.getElementById("outputJson").textContent = JSON.stringify(data.entry, null, 2);
+        document.getElementById("successBanner").style.display = "block";
+        document.getElementById("successBanner").scrollIntoView({ behavior: "smooth" });
+        this.reset();
+        fileInfo.style.display = "none";
+        updateConditionalFields();
+      } catch (err) {
+        submitError.textContent = `Erreur lors de l'envoi : ${err.message}`;
+        submitError.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
       }
-
-      // Décommente pour envoyer vers ton relais :
-      // const res = await fetch("https://TON-RELAIS.example/api/video-submission", { method: "POST", body: formData });
-
-      document.getElementById("outputJson").textContent = JSON.stringify(payloadPreview, null, 2);
-      document.getElementById("successBanner").style.display = "block";
-      document.getElementById("successBanner").scrollIntoView({ behavior: "smooth" });
     });
   </script>
 </body>
