@@ -1,1 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Envoyer une vidéo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Captcha Cloudflare Turnstile (gratuit) -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #37352f;
+      --text-muted: #787774;
+      --border: #e3e2e0;
+      --border-focus: #37352f;
+      --surface-hover: #f7f6f3;
+      --primary: #37352f;
+      --primary-hover: #1f1e1a;
+      --error: #e03e3e;
+      --success: #0f7b6c;
+      --radius: 6px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 60px 20px 100px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .field {
+      margin-bottom: 28px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .required {
+      color: var(--error);
+      margin-left: 3px;
+    }
+
+    .hint {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-top: -6px;
+      margin-bottom: 10px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: rgba(15, 15, 15, 0.04) 0px 1px 2px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 2px rgba(55, 53, 47, 0.12);
+    }
+
+    .conditional {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .conditional.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Zone drop fichier */
+    .dropzone {
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--bg);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .dropzone-title {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .dropzone-meta {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .file-info {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+      display: none;
+    }
+
+    .submit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 12px 24px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.875rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .success-banner {
+      display: none;
+      padding: 20px;
+      border: 1px solid #cce7e2;
+      background: #f2fbf9;
+      color: var(--success);
+      border-radius: var(--radius);
+      margin-top: 24px;
+    }
+
+    .success-banner pre {
+      margin-top: 12px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: var(--radius);
+      color: var(--text);
+      font-size: 0.85rem;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <header>
+      <h1>Envoyer une vidéo</h1>
+      <p class="subtitle">Partage un lien YouTube, Instagram ou un fichier vidéo (30 Mo max).</p>
+    </header>
+
+    <form id="videoForm" novalidate>
+
+      <!-- 1. Captcha Turnstile -->
+      <div class="field">
+        <label class="field-label">Captcha<span class="required">*</span></label>
+        <span class="hint">Remplace la clé Turnstile dans le code si besoin.</span>
+        <div
+          class="cf-turnstile"
+          data-sitekey="0x4AAAAAAA_REMPLACE_PAR_TA_SITE_KEY"
+          data-callback="onTurnstileSuccess"
+          data-expired-callback="onTurnstileExpired"
+        ></div>
+        <div class="error-msg" id="captchaError">Veuillez valider le Captcha.</div>
+      </div>
+
+      <!-- 2. Pseudo Discord -->
+      <div class="field">
+        <label class="field-label" for="discord">Pseudo Discord<span class="required">*</span></label>
+        <input type="text" id="discord" name="discord" placeholder="Ex : mat_x32" required>
+        <div class="error-msg" id="discordError">Veuillez entrer votre pseudo Discord.</div>
+      </div>
+
+      <!-- 3. Source de la vidéo -->
+      <div class="field">
+        <label class="field-label" for="source">Source de la vidéo<span class="required">*</span></label>
+        <select id="source" name="source" required>
+          <option value="" disabled selected>Choisir une source...</option>
+          <option value="YOUTUBE">YOUTUBE</option>
+          <option value="INSTAGRAM">INSTAGRAM</option>
+          <option value="VIDEO PERSONNALISE">VIDEO PERSONNALISE</option>
+        </select>
+        <div class="error-msg" id="sourceError">Veuillez sélectionner une source.</div>
+      </div>
+
+      <!-- SI YOUTUBE -->
+      <div class="field conditional" id="youtubeField">
+        <label class="field-label" for="youtubeUrl">Entrer l'URL de la vidéo YouTube<span class="required">*</span></label>
+        <input type="url" id="youtubeUrl" placeholder="https://www.youtube.com/watch?v=... ou https://youtu.be/...">
+        <div class="error-msg" id="youtubeError">Entrez une URL YouTube valide (watch, youtu.be ou shorts).</div>
+      </div>
+
+      <!-- SI INSTAGRAM -->
+      <div class="field conditional" id="instagramField">
+        <label class="field-label" for="instagramUrl">Entrer l'URL de la vidéo Instagram<span class="required">*</span></label>
+        <input type="url" id="instagramUrl" placeholder="https://www.instagram.com/reel/... ou /p/...">
+        <div class="error-msg" id="instagramError">Entrez une URL Instagram valide (reel, p, tv ou share).</div>
+      </div>
+
+      <!-- SI VIDEO PERSONNALISE -->
+      <div class="field conditional" id="customVideoField">
+        <label class="field-label">Déposez votre fichier<span class="required">*</span></label>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="videoFile" accept="video/*" hidden>
+          <div class="dropzone-title">Glissez-déposez votre vidéo ici, ou cliquez pour parcourir</div>
+          <div class="dropzone-meta">Formats vidéo acceptés · Taille max : 30 Mo</div>
+          <div class="file-info" id="fileInfo"></div>
+        </div>
+        <div class="error-msg" id="fileError">Ajoutez un fichier vidéo valide de 30 Mo maximum.</div>
+      </div>
+
+      <button type="submit" class="submit-btn">Envoyer →</button>
+    </form>
+
+    <div class="success-banner" id="successBanner">
+      <strong>Données prêtes pour l'envoi 🎬</strong>
+      <pre id="outputJson"></pre>
+    </div>
+  </main>
+
+  <script>
+    const MAX_SIZE_BYTES = 30 * 1024 * 1024; // 30 Mo
+    let turnstileToken = "";
+
+    window.onTurnstileSuccess = function (token) {
+      turnstileToken = token;
+      document.getElementById("captchaError").style.display = "none";
+    };
+
+    window.onTurnstileExpired = function () {
+      turnstileToken = "";
+    };
+
+    const sourceSelect = document.getElementById("source");
+    const youtubeField = document.getElementById("youtubeField");
+    const instagramField = document.getElementById("instagramField");
+    const customVideoField = document.getElementById("customVideoField");
+
+    function updateConditionalFields() {
+      const val = sourceSelect.value;
+      youtubeField.classList.toggle("active", val === "YOUTUBE");
+      instagramField.classList.toggle("active", val === "INSTAGRAM");
+      customVideoField.classList.toggle("active", val === "VIDEO PERSONNALISE");
+    }
+
+    sourceSelect.addEventListener("change", () => {
+      document.getElementById("sourceError").style.display = "none";
+      updateConditionalFields();
+    });
+
+    function isValidYouTubeUrl(rawUrl) {
+      try {
+        const url = new URL(rawUrl.trim());
+        const host = url.hostname.replace(/^www\.|^m\./, "").toLowerCase();
+        if (host === "youtu.be") {
+          return url.pathname.replace(/\//g, "").length >= 5;
+        }
+        if (host === "youtube.com" || host === "youtube-nocookie.com") {
+          if (url.pathname === "/watch" && url.searchParams.get("v")) return true;
+          if (/^\/(shorts|embed|live|v)\/[^/]+/.test(url.pathname)) return true;
+        }
+        return false;
+      } catch {
+        return false;
+      }
+    }
+
+    function isValidInstagramUrl(rawUrl) {
+      try {
+        const url = new URL(rawUrl.trim());
+        const host = url.hostname.replace(/^www\./, "").toLowerCase();
+        if (host !== "instagram.com") return false;
+        return /^\/(reel|reels|p|tv|share\/(reel|p|v))\/[^/]+/.test(url.pathname);
+      } catch {
+        return false;
+      }
+    }
+
+    // Dropzone
+    const dropzone = document.getElementById("dropzone");
+    const videoFileInput = document.getElementById("videoFile");
+    const fileInfo = document.getElementById("fileInfo");
+    const fileError = document.getElementById("fileError");
+
+    function handleFile(file) {
+      fileError.style.display = "none";
+      if (!file) {
+        fileInfo.style.display = "none";
+        return;
+      }
+      if (!file.type.startsWith("video/")) {
+        videoFileInput.value = "";
+        fileInfo.style.display = "none";
+        fileError.textContent = "Le fichier doit être une vidéo.";
+        fileError.style.display = "block";
+        return;
+      }
+      if (file.size > MAX_SIZE_BYTES) {
+        videoFileInput.value = "";
+        fileInfo.style.display = "none";
+        fileError.textContent = `Fichier trop lourd (${(file.size / 1024 / 1024).toFixed(1)} Mo). Limite : 30 Mo.`;
+        fileError.style.display = "block";
+        return;
+      }
+      fileInfo.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} Mo)`;
+      fileInfo.style.display = "block";
+    }
+
+    dropzone.addEventListener("click", () => videoFileInput.click());
+    videoFileInput.addEventListener("change", () => handleFile(videoFileInput.files[0]));
+
+    ["dragenter", "dragover"].forEach(evt => {
+      dropzone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach(evt => {
+      dropzone.addEventListener(evt, e => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+      });
+    });
+
+    dropzone.addEventListener("drop", e => {
+      const file = e.dataTransfer.files[0];
+      if (file) {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        videoFileInput.files = dt.files;
+        handleFile(file);
+      }
+    });
+
+    // Validation & envoi
+    document.getElementById("videoForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      let valid = true;
+
+      const captchaError = document.getElementById("captchaError");
+      if (!turnstileToken) {
+        captchaError.style.display = "block";
+        valid = false;
+      } else {
+        captchaError.style.display = "none";
+      }
+
+      const discord = document.getElementById("discord").value.trim();
+      const discordError = document.getElementById("discordError");
+      if (!discord) {
+        discordError.style.display = "block";
+        valid = false;
+      } else {
+        discordError.style.display = "none";
+      }
+
+      const source = sourceSelect.value;
+      const sourceError = document.getElementById("sourceError");
+      if (!source) {
+        sourceError.style.display = "block";
+        valid = false;
+      } else {
+        sourceError.style.display = "none";
+      }
+
+      let payloadPreview = {
+        discord,
+        source,
+        turnstile_token_present: Boolean(turnstileToken)
+      };
+
+      if (source === "YOUTUBE") {
+        const ytUrl = document.getElementById("youtubeUrl").value.trim();
+        const ytErr = document.getElementById("youtubeError");
+        if (!isValidYouTubeUrl(ytUrl)) {
+          ytErr.style.display = "block";
+          valid = false;
+        } else {
+          ytErr.style.display = "none";
+          payloadPreview.url = ytUrl;
+        }
+      } else if (source === "INSTAGRAM") {
+        const igUrl = document.getElementById("instagramUrl").value.trim();
+        const igErr = document.getElementById("instagramError");
+        if (!isValidInstagramUrl(igUrl)) {
+          igErr.style.display = "block";
+          valid = false;
+        } else {
+          igErr.style.display = "none";
+          payloadPreview.url = igUrl;
+        }
+      } else if (source === "VIDEO PERSONNALISE") {
+        const file = videoFileInput.files[0];
+        if (!file || !file.type.startsWith("video/") || file.size > MAX_SIZE_BYTES) {
+          fileError.style.display = "block";
+          valid = false;
+        } else {
+          fileError.style.display = "none";
+          payloadPreview.file = { name: file.name, size_mb: Number((file.size / 1024 / 1024).toFixed(2)) };
+        }
+      }
+
+      if (!valid) return;
+
+      // Exemple d'envoi vers ton relais / backend (FormData pour supporter le fichier)
+      const formData = new FormData();
+      formData.append("discord", discord);
+      formData.append("source", source);
+      formData.append("turnstile_token", turnstileToken);
+      if (payloadPreview.url) formData.append("url", payloadPreview.url);
+      if (source === "VIDEO PERSONNALISE" && videoFileInput.files[0]) {
+        formData.append("video", videoFileInput.files[0]);
+      }
+
+      // Décommente pour envoyer vers ton relais :
+      // const res = await fetch("https://TON-RELAIS.example/api/video-submission", { method: "POST", body: formData });
+
+      document.getElementById("outputJson").textContent = JSON.stringify(payloadPreview, null, 2);
+      document.getElementById("successBanner").style.display = "block";
+      document.getElementById("successBanner").scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
