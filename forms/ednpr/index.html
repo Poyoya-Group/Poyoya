@@ -212,24 +212,11 @@
 
   <main class="container">
     <header>
-      <h1>Envoyer une vidéo</h1>
+      <h1>Envoyer une vidéo pour Essaie de ne pas rire !</h1>
       <p class="subtitle">Partage un lien YouTube, Instagram ou un fichier vidéo (30 Mo max).</p>
     </header>
 
     <form id="videoForm" novalidate>
-
-      <!-- 1. Captcha Turnstile -->
-      <div class="field">
-        <label class="field-label">Captcha<span class="required">*</span></label>
-        <span class="hint">Remplace la clé Turnstile dans le code si besoin.</span>
-        <div
-          class="cf-turnstile"
-          data-sitekey="0x4AAAAAAA_REMPLACE_PAR_TA_SITE_KEY"
-          data-callback="onTurnstileSuccess"
-          data-expired-callback="onTurnstileExpired"
-        ></div>
-        <div class="error-msg" id="captchaError">Veuillez valider le Captcha.</div>
-      </div>
 
       <!-- 2. Pseudo Discord -->
       <div class="field">
