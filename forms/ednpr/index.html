@@ -392,14 +392,6 @@
       e.preventDefault();
       let valid = true;
 
-      const captchaError = document.getElementById("captchaError");
-      if (!turnstileToken) {
-        captchaError.style.display = "block";
-        valid = false;
-      } else {
-        captchaError.style.display = "none";
-      }
-
       const discord = document.getElementById("discord").value.trim();
       const discordError = document.getElementById("discordError");
       if (!discord) {
@@ -461,7 +453,6 @@
       const formData = new FormData();
       formData.append("discord", discord);
       formData.append("source", source);
-      formData.append("turnstile_token", turnstileToken);
       if (payloadPreview.url) formData.append("url", payloadPreview.url);
       if (source === "VIDEO PERSONNALISE" && videoFileInput.files[0]) {
         formData.append("video", videoFileInput.files[0]);
